@@ -18,7 +18,6 @@ A modern, interactive web documentation and showcase site for **SRIN Aviation LL
 
 ## 🚀 Live Demo
 
-Deployed on Netlify — see the live site at the link above.
 
 ## 📄 License
 
