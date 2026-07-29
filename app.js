@@ -5,7 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Components
   initNavbarScroll();
-  initBackgroundCanvas();
+  // initBackgroundCanvas(); // Disabled: HUD canvas removed in minimalist redesign
   initFlightCalculator();
   initPayloadConfigurator();
   initFlightSimulator();
