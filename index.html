@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRIN AVIATION LLC | Autonomous Hybrid VTOL Unmanned Aerial Systems</title>
+  <meta name="description" content="SRIN AVIATION LLC is an aerospace technology company based in Ellicott City, Maryland, developing next-generation hybrid VTOL UAVs with 10-hour target flight endurance for defense, search and rescue, and commercial operations.">
+  <meta name="keywords" content="SRIN Aviation, VTOL Drone, Unmanned Aerial Vehicle, Fixed Wing Drone, Search and Rescue Drone, Public Safety UAV, SBIR Defense Technology">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Dynamic HUD Background Canvas -->
+  <canvas id="hud-canvas"></canvas>
+  <div class="bg-grid-overlay"></div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L2 19h20L12 2zm0 3.8L18.5 17H5.5L12 5.8zM11 10h2v4h-2v-4zm0 5h2v2h-2v-2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SRIN AVIATION</span>
+          <span class="brand-tag">HYBRID VTOL AEROSPACE</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="active">Overview</a></li>
+        <li><a href="#specs">Specifications</a></li>
+        <li><a href="#payload">Payloads</a></li>
+        <li><a href="#simulator">Simulator</a></li>
+        <li><a href="#missions">Missions</a></li>
+        <li><a href="#investors">SBIR & Investors</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#investors" id="btn-open-modal" class="btn btn-outline">
+          <i class="fa-solid fa-file-contract"></i> Executive Summary
+        </a>
+        <a href="#contact" class="btn btn-primary">
+          <i class="fa-solid fa-paper-plane"></i> Contact Us
+        </a>
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="status-dot"></span>
+            <span>MARYLAND AEROSPACE TECH | ELLICOTT CITY, MD</span>
+          </div>
+
+          <h1 class="hero-title">
+            NEXT-GEN <br>
+            <span class="text-gradient">HYBRID VTOL UAV</span> <br>
+            PLATFORM
+          </h1>
+
+          <p class="hero-description">
+            SRIN AVIATION LLC is pioneering long-endurance autonomous flight. Combining the vertical takeoff flexibility of multi-rotors with the efficiency and range of fixed-wing aircraft for critical public safety, search & rescue, and industrial missions.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#specs" class="btn btn-primary">
+              <i class="fa-solid fa-sliders"></i> Aircraft Specs & Calc
+            </a>
+            <a href="#simulator" class="btn btn-outline">
+              <i class="fa-solid fa-crosshairs"></i> Launch Flight Sim
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-value">8-10 HR</span>
+              <span class="stat-label">Endurance Target</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">VTOL</span>
+              <span class="stat-label">Zero Runway Launch</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">300+ KM</span>
+              <span class="stat-label">Operational Range</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hud-frame">
+            <div class="hud-corner tl"></div>
+            <div class="hud-corner tr"></div>
+            <div class="hud-corner bl"></div>
+            <div class="hud-corner br"></div>
+
+            <div class="hud-image-wrapper">
+              <img src="assets/images/hero_vtol.png" alt="SRIN Aviation Flagship Hybrid VTOL UAV">
+            </div>
+
+            <div class="hud-telemetry-overlay">
+              <div class="telemetry-node">
+                <i class="fa-solid fa-plane-up telemetry-icon"></i>
+                <div class="telemetry-info">
+                  <span>MODE</span>
+                  <span>HYBRID WING CRUISE</span>
+                </div>
+              </div>
+              <div class="telemetry-node">
+                <i class="fa-solid fa-battery-three-quarters telemetry-icon"></i>
+                <div class="telemetry-info">
+                  <span>DEP EFFICIENCY</span>
+                  <span>94.2% OPTIMAL</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aircraft Specifications & Flight Calculator -->
+  <section id="specs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Engineering Performance</div>
+        <h2 class="section-title">AIRCRAFT ARCHITECTURE & CALCULATOR</h2>
+        <p class="section-subtitle">
+          Designed with distributed electric propulsion (DEP), ultra-lightweight composite airframe, and redundant autonomous flight controllers.
+        </p>
+      </div>
+
+      <div class="specs-grid">
+        <!-- Aircraft Technical Specification Summary -->
+        <div class="glass-card">
+          <h3 class="hud-title text-gradient">Core Flight Specifications</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 20px;">
+            Co-optimized aerodynamic design eliminates the need for expensive launching catapults or runways while delivering unmatched long-range flight.
+          </p>
+
+          <div class="spec-list">
+            <div class="spec-box">
+              <h4>AIRCRAFT CONFIGURATION</h4>
+              <div class="val">Hybrid Quad-Tilt VTOL</div>
+            </div>
+            <div class="spec-box">
+              <h4>MAX TAKE-OFF WEIGHT</h4>
+              <div class="val">19.5 kg</div>
+            </div>
+            <div class="spec-box">
+              <h4>CRUISE SPEED</h4>
+              <div class="val">75 - 110 km/h</div>
+            </div>
+            <div class="spec-box">
+              <h4>PAYLOAD CAPACITY</h4>
+              <div class="val">Up to 5.0 kg</div>
+            </div>
+            <div class="spec-box">
+              <h4>AIRFRAME CONSTRUCTION</h4>
+              <div class="val">Carbon Fiber Composite</div>
+            </div>
+            <div class="spec-box">
+              <h4>AVIONICS ARCHITECTURE</h4>
+              <div class="val">Dual Redundant Autopilot</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Flight Endurance Calculator -->
+        <div class="calculator-box">
+          <h3 class="calc-title hud-title text-cyan"><i class="fa-solid fa-calculator"></i> Interactive Flight Calculator</h3>
+          <p class="calc-subtitle">Adjust payload mass, battery bank energy, and cruise velocity to calculate mission endurance.</p>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="calc-payload">Payload Mass (kg)</label>
+              <span id="val-payload" class="value-display">2.5 kg</span>
+            </div>
+            <input type="range" id="calc-payload" min="0.5" max="5.0" step="0.1" value="2.5">
+          </div>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="calc-battery">Battery Energy Bank (kWh)</label>
+              <span id="val-battery" class="value-display">3.5 kWh</span>
+            </div>
+            <input type="range" id="calc-battery" min="1.0" max="6.0" step="0.2" value="3.5">
+          </div>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="calc-speed">Target Cruise Velocity (km/h)</label>
+              <span id="val-speed" class="value-display">85 km/h</span>
+            </div>
+            <input type="range" id="calc-speed" min="50" max="130" step="5" value="85">
+          </div>
+
+          <div class="calc-results">
+            <div class="result-item">
+              <label>Est. Endurance</label>
+              <div id="res-endurance" class="calc-val">8.4 hrs</div>
+            </div>
+            <div class="result-item">
+              <label>Total Range</label>
+              <div id="res-range" class="calc-val">714 km</div>
+            </div>
+            <div class="result-item">
+              <label>Energy Consumption</label>
+              <div id="res-efficiency" class="calc-val">4.9 Wh/km</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modular Payload & Sensor Integration -->
+  <section id="payload">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Modular Mission Hardware</div>
+        <h2 class="section-title">ADAPTABLE PAYLOAD ARCHITECTURE</h2>
+        <p class="section-subtitle">
+          Quick-swappable sensor bays allow SRIN Aviation UAVs to reconfigure for multi-mission deployments within minutes.
+        </p>
+      </div>
+
+      <div class="payload-grid">
+        <div class="payload-modules">
+          <div class="payload-item active" data-name="Dual Electro-Optical / Thermal IR Gimbal" data-desc="30x optical zoom camera paired with high-resolution LWIR thermal sensor for night search and rescue, fire tracking, and border security." data-weight="1.2 kg" data-power="18 Watts">
+            <div class="payload-icon"><i class="fa-solid fa-eye"></i></div>
+            <div class="payload-details">
+              <h4>Dual EO/IR Thermal Gimbal Pod</h4>
+              <p>Long-range optical zoom + FLIR thermal imagery for 24/7 search operations.</p>
+            </div>
+          </div>
+
+          <div class="payload-item" data-name="LiDAR 3D Aerial Mapping Sensor" data-desc="High-precision laser scanner capturing dense 3D spatial point clouds for infrastructure inspection, canopy mapping, and shoreline erosion analysis." data-weight="2.1 kg" data-power="28 Watts">
+            <div class="payload-icon"><i class="fa-solid fa-cubes"></i></div>
+            <div class="payload-details">
+              <h4>LiDAR 3D Topographic Sensor</h4>
+              <p>Captures millimeter-accurate 3D point cloud terrain models in real time.</p>
+            </div>
+          </div>
+
+          <div class="payload-item" data-name="Tactical Mesh Communications Relay" data-desc="Long-range mesh radio module extending LTE, Wi-Fi, and encrypted military communication networks to emergency responders in dead zones." data-weight="1.8 kg" data-power="22 Watts">
+            <div class="payload-icon"><i class="fa-solid fa-tower-cell"></i></div>
+            <div class="payload-details">
+              <h4>Tactical Comms Relay & Gateway</h4>
+              <p>Re-establishes critical communications over disaster zones & mountains.</p>
+            </div>
+          </div>
+
+          <div class="payload-item" data-name="Environmental & Gas Detector Bay" data-desc="Multi-gas sensor array for detecting hazardous materials (HAZMAT), wildfire smoke plumes, and chemical leaks." data-weight="0.9 kg" data-power="12 Watts">
+            <div class="payload-icon"><i class="fa-solid fa-wind"></i></div>
+            <div class="payload-details">
+              <h4>Environmental HAZMAT Gas Array</h4>
+              <p>Scans toxic chemical plumes and air quality during industrial incidents.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="payload-visual">
+          <img src="assets/images/payload_pod.png" alt="SRIN Aviation Modular Payload Sensor Pod">
+          <div class="hud-telemetry-overlay" style="bottom: 16px; left: 16px; right: 16px;">
+            <div class="telemetry-node">
+              <div class="telemetry-info">
+                <span id="selected-payload-title">Dual EO/IR Thermal Gimbal Pod</span>
+                <span id="selected-payload-desc" style="color: var(--text-secondary); font-size: 0.75rem; text-transform: none;">30x optical zoom + FLIR thermal imagery.</span>
+              </div>
+            </div>
+            <div style="display: flex; gap: 16px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
+              <div><span style="color: var(--text-muted); font-size: 0.7rem;">MASS:</span> <span id="selected-payload-weight">1.2 kg</span></div>
+              <div><span style="color: var(--text-muted); font-size: 0.7rem;">POWER:</span> <span id="selected-payload-power">18 W</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Autonomous Flight Mission Simulator Widget -->
+  <section id="simulator">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Interactive Flight Telemetry</div>
+        <h2 class="section-title">AUTONOMOUS MISSION FLIGHT SIMULATOR</h2>
+        <p class="section-subtitle">
+          Test-drive the SRIN Aviation autonomous state-machine. Simulate vertical launch, transition to fixed-wing cruise, search pattern execution, and precision return-to-launch (RTL).
+        </p>
+      </div>
+
+      <div class="sim-container">
+        <div class="sim-header">
+          <h3 class="hud-title text-gradient">HUD Telemetry Console</h3>
+          <div class="sim-controls">
+            <button id="sim-btn-launch" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.75rem;">
+              <i class="fa-solid fa-plane-departure"></i> Launch VTOL
+            </button>
+            <button id="sim-btn-cruise" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.75rem;">
+              <i class="fa-solid fa-plane"></i> Wing Cruise
+            </button>
+            <button id="sim-btn-search" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.75rem;">
+              <i class="fa-solid fa-radar"></i> SAR Grid Scan
+            </button>
+            <button id="sim-btn-rtl" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.75rem;">
+              <i class="fa-solid fa-house-laptop"></i> Return (RTL)
+            </button>
+          </div>
+        </div>
+
+        <div class="sim-canvas-wrapper">
+          <canvas id="sim-canvas"></canvas>
+          <div class="sim-overlay-stats">
+            <div>MODE: <span id="sim-mode-text" style="color: var(--accent-cyan);">IDLE</span></div>
+            <div>ALT: <span id="sim-alt-text">0 m</span></div>
+            <div>VELOCITY: <span id="sim-speed-text">0 km/h</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Use Cases -->
+  <section id="missions">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Operational Applications</div>
+        <h2 class="section-title">DEPLOYMENT MISSION PROFILES</h2>
+        <p class="section-subtitle">
+          Providing high-endurance aerial capabilities for government, public safety, emergency response, and enterprise infrastructure.
+        </p>
+      </div>
+
+      <div class="missions-grid">
+        <div class="mission-card">
+          <img src="assets/images/sar_mission.png" alt="Search and Rescue Night Mission">
+          <div class="mission-content">
+            <div class="sbir-tag">PUBLIC SAFETY & SAR</div>
+            <h3 class="mission-title">Search & Rescue Operations</h3>
+            <p class="mission-desc">
+              Extending emergency coverage over vast mountain regions and forests. Thermal optics locate missing persons at night while long flight endurance maintains continuous aerial command.
+            </p>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <img src="assets/images/inspection_mission.png" alt="Industrial Wind Turbine and Power Inspection">
+          <div class="mission-content">
+            <div class="sbir-tag">COMMERCIAL INSPECTION</div>
+            <h3 class="mission-title">Infrastructure & Grid Monitoring</h3>
+            <p class="mission-desc">
+              Autonomous long-distance inspection of offshore wind turbines, power grids, pipelines, and rail corridors without needing ground-station re-positioning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- R&D & SBIR Investor Hub -->
+  <section id="investors">
+    <div class="container">
+      <div class="investor-card">
+        <div class="investor-info">
+          <div class="sbir-tag"><i class="fa-solid fa-flask"></i> NSF SBIR/STTR PHASE I RESEARCH</div>
+          <h3>INVESTOR & GOVERNMENT PARTNERSHIPS</h3>
+          <p>
+            SRIN AVIATION LLC is advancing from digital simulation and CAD prototyping toward full-scale flight validation. Seeking strategic investment and defense/public-safety agency partnerships to accelerate commercialization.
+          </p>
+          <div style="display: flex; gap: 16px;">
+            <a href="#" id="btn-open-modal-card" onclick="document.getElementById('investor-modal').classList.add('active'); return false;" class="btn btn-primary">
+              <i class="fa-solid fa-book-open"></i> Read Full Project Deck
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-solid fa-handshake"></i> Partner With Us
+            </a>
+          </div>
+        </div>
+
+        <div style="background: rgba(5, 8, 17, 0.7); border: 1px solid var(--border-glass); border-radius: var(--radius-md); padding: 24px;">
+          <h4 class="hud-title text-cyan" style="font-size: 0.9rem; margin-bottom: 12px;">DEVELOPMENT MILESTONES</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--text-secondary);">
+            <li style="display: flex; gap: 8px; align-items: center;"><i class="fa-solid fa-check text-cyan"></i> CAD Airframe & Aerodynamic Simulation</li>
+            <li style="display: flex; gap: 8px; align-items: center;"><i class="fa-solid fa-check text-cyan"></i> Propulsion & DEP Bench Testing</li>
+            <li style="display: flex; gap: 8px; align-items: center;"><i class="fa-solid fa-spinner text-purple"></i> Prototype Fabrication & System Integration</li>
+            <li style="display: flex; gap: 8px; align-items: center;"><i class="fa-regular fa-circle text-muted"></i> Flight Validation & FAA Certification</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Company Information -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <div class="section-tag">Direct Communications</div>
+          <h2 class="section-title">CONNECT WITH SRIN AVIATION</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">
+            Whether you represent a emergency response agency, industrial operator, government program manager, or aerospace investor, we welcome your inquiries.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.9rem;">HEADQUARTERS</strong>
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">Ellicott City, Maryland, USA</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.9rem;">EMAIL INQUIRIES</strong>
+                <span style="color: var(--accent-cyan); font-size: 0.9rem;">srinaviation@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div>
+                <strong style="display: block; font-size: 0.9rem;">PHONE CONTACT</strong>
+                <span style="color: var(--text-secondary); font-size: 0.9rem;">+1 667 358 7601</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3 class="hud-title text-gradient" style="margin-bottom: 20px;">Send a Direct Inquiry</h3>
+
+          <form id="srin-contact-form">
+            <div class="form-group">
+              <label for="contact-name">Full Name</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="e.g. Chief John Miller" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-org">Organization / Agency</label>
+              <input type="text" id="contact-org" class="form-control" placeholder="e.g. Maryland Emergency Management / Aerospace Partner" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Business Email</label>
+              <input type="email" id="contact-email" class="form-control" placeholder="name@organization.gov" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-msg">Project Requirement / Inquiry</label>
+              <textarea id="contact-msg" class="form-control" placeholder="Describe your mission requirements or investment inquiry..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Submit Inquiry
+            </button>
+          </form>
+
+          <div id="form-status-msg" style="margin-top: 16px; display: none;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <strong style="font-family: var(--font-heading); color: var(--text-primary); letter-spacing: 1px;">SRIN AVIATION LLC</strong>
+        <p style="font-size: 0.8rem; margin-top: 4px;">Pioneering Long-Endurance Hybrid VTOL Unmanned Aerial Systems</p>
+      </div>
+      <div>
+        &copy; 2026 SRIN AVIATION LLC. Ellicott City, MD. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Investor & SBIR Summary Modal -->
+  <div id="investor-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button id="btn-close-modal" class="modal-close">&times;</button>
+      <div class="sbir-tag"><i class="fa-solid fa-file-pdf"></i> EXECUTIVE PROJECT SUMMARY & INVESTOR PROPOSAL</div>
+      <h2 style="font-family: var(--font-heading); font-size: 1.6rem; margin: 12px 0 20px 0;" class="text-gradient">SRIN AVIATION LLC</h2>
+
+      <div style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7;">
+        <h4 style="color: var(--accent-cyan); margin: 16px 0 8px 0;">COMPANY OVERVIEW</h4>
+        <p>
+          Founded in Ellicott City, Maryland, SRIN AVIATION LLC is an aerospace technology company focused on developing innovative unmanned aerial systems (UAS) for defense, public safety, and commercial operations. The flagship project is a hybrid Vertical Take-Off and Landing (VTOL) drone combining multi-rotor flexibility with fixed-wing efficiency.
+        </p>
+
+        <h4 style="color: var(--accent-cyan); margin: 16px 0 8px 0;">TECHNICAL INNOVATION & OBJECTIVES</h4>
+        <p>
+          The platform addresses the severe endurance limitations of current multi-rotor drones (which average 30-45 minutes) by targeting an 8-10 hour flight duration. Key objectives include co-optimizing aerodynamic fixed-wing cruise, distributed electric propulsion, energy management, and autonomous flight transition algorithms.
+        </p>
+
+        <h4 style="color: var(--accent-cyan); margin: 16px 0 8px 0;">MARKET OPPORTUNITY & APPLICATIONS</h4>
+        <p>
+          Initial target customers include State & Local Emergency Management, Fire Departments, Search and Rescue teams, and Public Safety agencies. Commercial expansion will cover offshore wind turbine inspection, pipeline surveillance, and tactical defense support.
+        </p>
+
+        <h4 style="color: var(--accent-cyan); margin: 16px 0 8px 0;">CONTACT DETAILS</h4>
+        <p>
+          <strong>Location:</strong> Ellicott City, Maryland, USA<br>
+          <strong>Email:</strong> srinaviation@gmail.com<br>
+          <strong>Phone:</strong> +1 667 358 7601
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

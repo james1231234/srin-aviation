@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Node modules (if any future dependencies are added)
+node_modules/
+
+# Local environment files
+.env
+.env.local
+
+# Gemini agent files
+.agents/
